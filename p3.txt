@@ -1,0 +1,53 @@
+Backend Features
+1. **OTP Model** (`backend/models/otp.js`)
+   - Database schema for storing OTP records
+   - Auto-expiration after 10 minutes
+   - Attempt tracking (max 5 attempts)
+   - Multiple OTP types and purposes
+
+2. **OTP Service** (`backend/services/otpService.js`)
+   - Generate random OTPs
+   - Send OTP via Email
+   - Verify OTP with attempt limiting
+   - Resend OTP functionality
+   - Auto-cleanup of expired OTPs
+   - Support for SMS (requires Twilio setup)
+
+3. **OTP Routes** (`backend/routes/emailOTP.js`)
+   - `POST /api/otp/send` - Send OTP
+   - `POST /api/otp/verify` - Verify OTP
+   - `POST /api/otp/resend` - Resend OTP
+
+4. **Authentication Routes** (`backend/routes/auth.js`)
+   - `POST /api/auth/register` - Register with OTP
+   - `POST /api/auth/verify-otp-signup` - Verify signup OTP
+   - `POST /api/auth/login` - Login (with optional 2FA)
+   - `POST /api/auth/verify-otp-login` - Verify login OTP for 2FA
+   - `POST /api/auth/forgot-password` - Request password reset OTP
+   - `POST /api/auth/reset-password` - Reset password using OTP
+   - `GET /api/auth/profile` - Get user profile
+
+### Frontend Components
+1. **OTPInput Component** (`frontend/src/components/OTPInput.jsx`)
+   - 6-digit OTP input with auto-focus
+   - Timer display (10 minutes)
+   - Paste support
+   - Keyboard navigation (arrow keys, backspace)
+
+2. **OTPVerification Page** (`frontend/src/pages/OTPVerification.jsx`)
+   - OTP input interface
+   - Auto-navigation based on purpose
+   - Resend OTP functionality
+   - Error handling
+
+3. **RegisterOTP Page** (`frontend/src/pages/RegisterOTP.jsx`)
+   - User registration form
+   - Step indicator (3 steps)
+   - Integration with OTP system
+   - Terms and conditions acceptance
+
+4. **OTPPasswordSetup Page** (`frontend/src/pages/OTPPasswordSetup.jsx`)
+   - Password creation after OTP verification
+   - Password strength indicator
+   - Password requirements validation
+   - Confirm password matching
